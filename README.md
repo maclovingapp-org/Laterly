@@ -120,8 +120,8 @@ Pick the **Laterly** scheme, choose your own team under Signing & Capabilities, 
 
 - [Capture Duo](https://macloving.app/apps/captureduo): Record your screen and yourself, then edit or share it.
 - [ChatBase](https://macloving.app/apps/chatbase): Messenger and Instagram messages in one Mac window.
-- [ClipboardPop](https://macloving.app/apps/clipboardpop): A fast, private clipboard history in your menu bar.
-- [MailSure](https://macloving.app/apps/mailsure): Find out whether an email address will bounce before you send to it.
+- [ClipboardPop](https://github.com/maclovingapp-org/ClipboardPop): A fast, private clipboard history in your menu bar.
+- [MailSure](https://github.com/maclovingapp-org/MailSure): Find out whether an email address will bounce before you send to it.
 
 See [all apps](https://macloving.app/apps).
 
