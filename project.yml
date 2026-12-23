@@ -1,0 +1,236 @@
+# Laterly's Xcode project. Regenerate Laterly.xcodeproj with `xcodegen` after changing this file; the generated
+# project is committed because the release pipeline builds it.
+name: Laterly
+options:
+  bundleIdPrefix: com.macloving
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+configFiles:
+  Debug: Config/Version.xcconfig
+  Release: Config/Version.xcconfig
+packages:
+  LaterlyKit:
+    path: Packages/LaterlyKit
+  # The local checkout (tag 0.6.0): the GitHub repository isn't readable from this Mac's account (see docs/DECISIONS.md).
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: NO
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  Laterly:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    dependencies:
+      - package: LaterlyKit
+        product: LaterlyCore
+      - package: LaterlyKit
+        product: LaterlyStore
+      - package: LaterlyKit
+        product: LaterlyFetch
+      - package: LaterlyKit
+        product: LaterlyServices
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+      - target: LaterlyShare
+        embed: true
+        codeSign: true
+      - sdk: Carbon.framework
+      - sdk: PDFKit.framework
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Laterly
+        CFBundleName: Laterly
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "© 2026 Macloving, a Space Cherries LLC product. All rights reserved."
+        NSAppleEventsUsageDescription: "Laterly asks your browser for the address of its front tab, only when you use Save Current Browser Tab. It never reads anything else."
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
+        CFBundleURLTypes:
+          - CFBundleURLName: com.macloving.laterly
+            CFBundleTypeRole: Editor
+            CFBundleURLSchemes: [laterly]
+        # Sparkle through MaclovingKit (it sets the feed). The key comes from Config/Version.xcconfig.
+        SUPublicEDKey: $(LATERLY_SPARKLE_PUBLIC_KEY)
+        SUEnableInstallerLauncherService: true
+        SUEnableAutomaticChecks: true
+        LaterlyAppGroup: group.com.macloving.laterly
+        # People save plain http pages too; Laterly must be able to fetch them (only the pages they save).
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    # Written by xcodegen from these properties; every entitlement and why is in docs/Permissions.md.
+    entitlements:
+      path: Config/Laterly.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.application-groups: [group.com.macloving.laterly]
+        com.apple.security.automation.apple-events: true
+        com.apple.security.temporary-exception.apple-events:
+          - com.apple.Safari
+          - com.apple.SafariTechnologyPreview
+          - com.google.Chrome
+          - com.google.Chrome.beta
+          - company.thebrowser.Browser
+          - com.brave.Browser
+          - com.microsoft.edgemac
+          - com.vivaldi.Vivaldi
+          - com.operasoftware.Opera
+          - com.kagi.kagimacOS
+        com.apple.security.temporary-exception.mach-lookup.global-name:
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spks
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.laterly
+        PRODUCT_NAME: Laterly
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_INCOMING_NETWORK_CONNECTIONS: NO
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          DEPLOYMENT_POSTPROCESSING: YES
+          SWIFT_COMPILATION_MODE: wholemodule
+  LaterlyShare:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: ShareExtension
+    dependencies:
+      - package: LaterlyKit
+        product: LaterlyCore
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Laterly
+        CFBundleName: LaterlyShare
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LaterlyAppGroup: group.com.macloving.laterly
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 20
+              NSExtensionActivationSupportsText: true
+    entitlements:
+      path: Config/LaterlyShare.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [group.com.macloving.laterly]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.laterly.share
+        PRODUCT_NAME: LaterlyShare
+        ENABLE_APP_SANDBOX: YES
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
+  LaterlyTests:
+    type: bundle.unit-test
+    platform: macOS
+    # Hostless: the reader renderer and the design tokens are compiled in, so the tests never launch the app.
+    sources:
+      - path: AppTests
+      - path: App/Sources/Design/DesignSystem.swift
+      - path: App/Sources/Design/Glyphs.swift
+      - path: App/Sources/Views/ArticleRenderer.swift
+      - path: App/Resources/Fonts
+        buildPhase: resources
+    dependencies:
+      - package: LaterlyKit
+        product: LaterlyCore
+      - package: LaterlyKit
+        product: LaterlyStore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.laterly.tests
+        GENERATE_INFOPLIST_FILE: YES
+  LaterlySnapshots:
+    type: bundle.unit-test
+    platform: macOS
+    # Hostless, like LaterlyTests, but with the whole app compiled in: renders onboarding and the main window
+    # into windows that are never shown (./script/snapshots.sh). Debug only; never part of a release.
+    sources:
+      - path: SnapshotTests
+      - path: App/Sources
+      - path: App/Resources/Fonts
+        buildPhase: resources
+    dependencies:
+      - package: LaterlyKit
+        product: LaterlyCore
+      - package: LaterlyKit
+        product: LaterlyStore
+      - package: LaterlyKit
+        product: LaterlyFetch
+      - package: LaterlyKit
+        product: LaterlyServices
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+      - sdk: Carbon.framework
+      - sdk: PDFKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.laterly.snapshots
+        GENERATE_INFOPLIST_FILE: YES
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+schemes:
+  Laterly:
+    build:
+      targets:
+        Laterly: all
+        LaterlyTests: [test]
+      # Laterly is Apple silicon only; Sparkle ships universal. Runs after Xcode has embedded and signed the
+      # frameworks (also for archives).
+      postActions:
+        - name: Thin embedded frameworks to arm64
+          script: '"$SRCROOT/script/thin-frameworks.sh"'
+          settingsTarget: Laterly
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LaterlyTests
+    archive:
+      config: Release
+  LaterlySnapshots:
+    build:
+      targets:
+        LaterlySnapshots: [test]
+    test:
+      config: Debug
+      targets:
+        - LaterlySnapshots

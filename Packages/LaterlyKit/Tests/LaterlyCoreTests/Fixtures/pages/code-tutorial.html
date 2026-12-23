@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parsing CSV without a library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Parsing CSV without a library">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Byte Sized">
+<meta name="author" content="Kofi Mensah">
+<meta property="article:published_time" content="2025-07-07">
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}</script>
+<style>body { font-family: sans-serif; }</style>
+</head>
+<body>
+<div class="site-wrapper"><header class="site-nav"><nav>Home Sections World Business Culture Opinion Sign in</nav></header><main class="post"><h1>Parsing CSV without a library</h1><span class="post-author">Kofi Mensah</span>
+<div class="post-body"><p>Marker 1 for code-tutorial sits in the article body. Software teams rarely fail because of one bad decision; they fail because of a hundred small ones that each seemed reasonable, such as skipping a test, postponing a migration or keeping an old flag for one more release.</p><p>Start with the simplest possible reader, one that splits on commas, and then add quoting once the tests show you why you need it.</p>
+<pre class="highlight"><code class="language-python">def read_rows(text):
+    rows = []
+    for line in text.splitlines():
+        rows.append(line.split(","))
+    return rows</code></pre>
+<p>That version breaks as soon as a field contains a comma, so the next step is a small state machine that knows whether it is inside quotes.</p>
+<pre><code>state = OUTSIDE
+for ch in text:
+    if ch == '"':
+        state = INSIDE if state == OUTSIDE else OUTSIDE</code></pre>
+<p>Inline code such as <code>split(",")</code> stays inline. Marker 2 for code-tutorial sits in the article body.</p></div><div class="newsletter-cta">Sign up for our daily newsletter and never miss a story</div></main></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

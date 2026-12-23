@@ -1,0 +1,11 @@
+// Laterly version settings.
+
+// User-visible version (CFBundleShortVersionString). Set for each release.
+MARKETING_VERSION = 2.0.0
+// Build number (CFBundleVersion). Release builds get theirs from Macloving.
+CURRENT_PROJECT_VERSION = 1
+
+// Sparkle EdDSA public key for Macloving updates (generate_keys --account laterly, 14 Nov 2026; the private
+// key is in this Mac's login keychain). MaclovingKit sets the feed itself, so there is no SUFeedURL.
+// Never change the key once a version has shipped.
+LATERLY_SPARKLE_PUBLIC_KEY = 8nW7LFGouyfAjLp+Vg4lCEN9DXr36QIHKQARU7c3VW8=

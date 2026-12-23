@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reading a timetable feed - Tidewater Docs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Reading a timetable feed">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tidewater Docs">
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}</script>
+<style>body { font-family: sans-serif; }</style>
+</head>
+<body>
+<div class="docs-layout"><header class="topbar"><a>Tidewater</a><nav><a>Guides</a><a>API</a><a>Blog</a><input type="search" placeholder="Search docs"></nav></header>
+<aside class="docs-sidebar"><nav class="toc-nav"><ul><li><a href="/docs/0">Sidebar topic 0</a></li><li><a href="/docs/1">Sidebar topic 1</a></li><li><a href="/docs/2">Sidebar topic 2</a></li><li><a href="/docs/3">Sidebar topic 3</a></li><li><a href="/docs/4">Sidebar topic 4</a></li><li><a href="/docs/5">Sidebar topic 5</a></li><li><a href="/docs/6">Sidebar topic 6</a></li><li><a href="/docs/7">Sidebar topic 7</a></li><li><a href="/docs/8">Sidebar topic 8</a></li><li><a href="/docs/9">Sidebar topic 9</a></li><li><a href="/docs/10">Sidebar topic 10</a></li><li><a href="/docs/11">Sidebar topic 11</a></li><li><a href="/docs/12">Sidebar topic 12</a></li><li><a href="/docs/13">Sidebar topic 13</a></li><li><a href="/docs/14">Sidebar topic 14</a></li><li><a href="/docs/15">Sidebar topic 15</a></li><li><a href="/docs/16">Sidebar topic 16</a></li><li><a href="/docs/17">Sidebar topic 17</a></li><li><a href="/docs/18">Sidebar topic 18</a></li><li><a href="/docs/19">Sidebar topic 19</a></li></ul></nav></aside>
+<main class="docs-content"><article class="markdown-body"><h1>Reading a timetable feed</h1>
+<p>Marker 1 for docs-reference sits in the article body. Timetables are loaded from a single feed file, parsed once and kept in memory, so lookups stay fast even on a small server.</p>
+<h2>Install the client</h2><p>Add the package to your project, then import it in the file that reads the feed, as the example below shows.</p>
+<pre><code class="language-swift">import Tidewater
+
+let feed = try Feed(contentsOf: url)
+for departure in feed.departures(from: "Quay") {
+    print(departure.time, departure.destination)
+}</code></pre>
+<h2>Options</h2><p>Every option has a safe default, and the table lists the ones most people change when they deploy, together with what each one controls.</p>
+<table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>refresh</code></td><td>300</td><td>Seconds between feed refreshes</td></tr>
+<tr><td><code>timezone</code></td><td>UTC</td><td>Zone used for printed times</td></tr>
+<tr><td><code>strict</code></td><td>false</td><td>Reject rows with missing stops</td></tr></tbody></table>
+<p>Marker 2 for docs-reference sits in the article body. If the feed cannot be read, the client keeps the last good copy and reports the error, rather than serving an empty timetable to riders.</p>
+</article><nav class="pagination-nav"><a href="/prev">Previous: Getting started</a><a href="/next">Next: Deploying</a></nav>
+<div class="feedback-widget"><p>Was this page helpful? Yes No</p></div></main>
+<aside class="on-this-page"><h4>On this page</h4><ul><li><a href="#install">Install the client</a></li><li><a href="#options">Options</a></li></ul></aside></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

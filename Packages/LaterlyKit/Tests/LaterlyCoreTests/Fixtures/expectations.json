@@ -1,0 +1,1080 @@
+[
+ {
+  "name": "news-article-tag",
+  "title": "Harbour market draws record crowds after the storm",
+  "mustContain": [
+   "Marker 1 for news-article-tag sits in the article body.",
+   "Marker 2 for news-article-tag sits in the article body.",
+   "Archivists say that the most fragile records are not the old"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Sign up for our daily newsletter and never miss a story",
+   "Related stories you might have missed",
+   "Share on Facebook Share on Twitter Copy link",
+   "We use cookies to improve your experience. Accept all cookies",
+   "Join the conversation: 248 comments",
+   "Another story number 3",
+   "Advertisement"
+  ],
+  "minImages": 1,
+  "author": "Mara Ellison",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "The Daily Quay",
+  "year": 2026
+ },
+ {
+  "name": "news-div-soup",
+  "title": "Ferry timetable changes for the winter season",
+  "mustContain": [
+   "Marker 1 for news-div-soup sits in the article body.",
+   "Marker 2 for news-div-soup sits in the article body.",
+   "The harbour wakes before the town does, and by six the first"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Sign up for our daily newsletter and never miss a story",
+   "Related stories you might have missed",
+   "Share on Facebook Share on Twitter Copy link",
+   "We use cookies to improve your experience. Accept all cookies",
+   "Join the conversation: 248 comments",
+   "Another story number 3",
+   "Advertisement"
+  ],
+  "minImages": 1,
+  "author": "Tobias Renn",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "The Daily Quay",
+  "year": 2026
+ },
+ {
+  "name": "news-section-layout",
+  "title": "The library reopens with a single wooden chair",
+  "mustContain": [
+   "Marker 1 for news-section-layout sits in the article body.",
+   "Marker 2 for news-section-layout sits in the article body.",
+   "Software teams rarely fail because of one bad decision; they"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Sign up for our daily newsletter and never miss a story",
+   "Related stories you might have missed",
+   "Share on Facebook Share on Twitter Copy link",
+   "We use cookies to improve your experience. Accept all cookies",
+   "Join the conversation: 248 comments",
+   "Another story number 3",
+   "Advertisement"
+  ],
+  "minImages": 1,
+  "author": "Ines Calder",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "The Daily Quay",
+  "year": 2026
+ },
+ {
+  "name": "wordpress-classic",
+  "title": "How we restored forty bicycles in one winter",
+  "mustContain": [
+   "Marker 1 for wordpress-classic sits in the article body.",
+   "Marker 2 for wordpress-classic sits in the article body.",
+   "We kept every bolt in a jar",
+   "Dry everything before you oil"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Join the conversation: 248 comments",
+   "Trending now: the ten best gadgets of the year",
+   "Sign up for our daily newsletter and never miss a story",
+   "Share this:",
+   "Previous post"
+  ],
+  "minImages": 0,
+  "author": "Dana Whitlow",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": true,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Spoke and Sprocket",
+  "year": 2025
+ },
+ {
+  "name": "wordpress-twentytwenty",
+  "title": "A beginner's guide to truing a wheel",
+  "mustContain": [
+   "Marker 1 for wordpress-twentytwenty sits in the article body.",
+   "Marker 2 for wordpress-twentytwenty sits in the article body.",
+   "We kept every bolt in a jar",
+   "Dry everything before you oil"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Join the conversation: 248 comments",
+   "Trending now: the ten best gadgets of the year",
+   "Sign up for our daily newsletter and never miss a story",
+   "Share this:",
+   "Previous post"
+  ],
+  "minImages": 0,
+  "author": "Dana Whitlow",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": true,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Spoke and Sprocket",
+  "year": 2025
+ },
+ {
+  "name": "medium-post",
+  "title": "Why small teams should write their decisions down",
+  "mustContain": [
+   "Marker 1 for medium-post sits in the article body.",
+   "Marker 2 for medium-post sits in the article body."
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Join the conversation: 248 comments",
+   "More from Riley Okafor",
+   "8 min read"
+  ],
+  "minImages": 1,
+  "author": "Riley Okafor",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Medium",
+  "year": 2024
+ },
+ {
+  "name": "medium-publication",
+  "title": "The hidden cost of feature flags",
+  "mustContain": [
+   "Marker 1 for medium-publication sits in the article body.",
+   "Marker 2 for medium-publication sits in the article body."
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Join the conversation: 248 comments",
+   "More from Riley Okafor",
+   "8 min read"
+  ],
+  "minImages": 1,
+  "author": "Riley Okafor",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Medium",
+  "year": 2024
+ },
+ {
+  "name": "substack-letter",
+  "title": "Notes on making soup in a small kitchen",
+  "mustContain": [
+   "Marker 1 for substack-letter sits in the article body.",
+   "Marker 2 for substack-letter sits in the article body."
+  ],
+  "mustNotContain": [
+   "Sign up for our daily newsletter and never miss a story",
+   "Join the conversation: 248 comments",
+   "Share on Facebook Share on Twitter Copy link"
+  ],
+  "minImages": 0,
+  "author": "Amara Quinn",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "The Slow Letter",
+  "year": 2025
+ },
+ {
+  "name": "ghost-blog",
+  "title": "A night at the ridge observatory",
+  "mustContain": [
+   "Marker 1 for ghost-blog sits in the article body.",
+   "Marker 2 for ghost-blog sits in the article body.",
+   "The dome at dusk."
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Sign up for our daily newsletter and never miss a story",
+   "Related stories you might have missed",
+   "About us Careers Contact Privacy policy Terms of use"
+  ],
+  "minImages": 2,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Field Notes",
+  "year": 2023
+ },
+ {
+  "name": "docs-reference",
+  "title": "Reading a timetable feed",
+  "mustContain": [
+   "Marker 1 for docs-reference sits in the article body.",
+   "Marker 2 for docs-reference sits in the article body.",
+   "feed.departures(from:",
+   "Seconds between feed refreshes"
+  ],
+  "mustNotContain": [
+   "Sidebar topic 7",
+   "Was this page helpful",
+   "Previous: Getting started",
+   "On this page"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": true,
+  "hasTable": true,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Tidewater Docs",
+  "year": null
+ },
+ {
+  "name": "wiki-encyclopedia",
+  "title": "Harbour tram",
+  "mustContain": [
+   "Marker 1 for wiki-encyclopedia sits in the article body.",
+   "Marker 2 for wiki-encyclopedia sits in the article body."
+  ],
+  "mustNotContain": [
+   "Create account",
+   "Random article",
+   "This page was last edited",
+   "Transport in the region"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Wikifolk",
+  "year": null
+ },
+ {
+  "name": "forum-question",
+  "title": "Three-speed hub slips in second gear",
+  "mustContain": [
+   "Marker 1 for forum-question sits in the article body.",
+   "Marker 2 for forum-question sits in the article body."
+  ],
+  "mustNotContain": [
+   "Hot Network Questions",
+   "Companies",
+   "Trending now: the ten best gadgets of the year"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Bicycles Q&A",
+  "year": null
+ },
+ {
+  "name": "paywall-jsonld",
+  "title": "Rates hold steady as the harbour budget grows",
+  "mustContain": [
+   "Marker 1 for paywall-jsonld sits in the article body."
+  ],
+  "mustNotContain": [
+   "Subscribe now for only 1 a week",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": "Priya Nandi",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "partial",
+  "kind": "article",
+  "siteName": "The Ledger",
+  "year": null
+ },
+ {
+  "name": "paywall-markers",
+  "title": "Inside the ferry company's new contract",
+  "mustContain": [
+   "Marker 1 for paywall-markers sits in the article body."
+  ],
+  "mustNotContain": [
+   "Subscribe now for only 1 a week",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": "Priya Nandi",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "partial",
+  "kind": "article",
+  "siteName": "The Ledger",
+  "year": null
+ },
+ {
+  "name": "spa-app-shell",
+  "title": "Board",
+  "mustContain": [],
+  "mustNotContain": [
+   "enable JavaScript"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "titleOnly",
+  "kind": "article",
+  "siteName": "Plannerly",
+  "year": null
+ },
+ {
+  "name": "signin-wall",
+  "title": "Sign in – Teamspace",
+  "mustContain": [],
+  "mustNotContain": [
+   "Forgot password"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "titleOnly",
+  "kind": "article",
+  "siteName": null,
+  "year": null
+ },
+ {
+  "name": "video-youtube",
+  "title": "Truing a wheel in ten minutes",
+  "mustContain": [
+   "Marker 1 for video-youtube sits in the article body."
+  ],
+  "mustNotContain": [
+   "Join the conversation: 248 comments",
+   "Subscriptions"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "video",
+  "siteName": "YouTube",
+  "year": null
+ },
+ {
+  "name": "lazy-images-noscript",
+  "title": "Ten photographs from the flood",
+  "mustContain": [
+   "Marker 1 for lazy-images-noscript sits in the article body.",
+   "Marker 2 for lazy-images-noscript sits in the article body.",
+   "Flood photograph 1."
+  ],
+  "mustNotContain": [
+   "Share on Facebook Share on Twitter Copy link",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 3,
+  "author": "Lena Brook",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Coast Weekly",
+  "year": null
+ },
+ {
+  "name": "picture-srcset",
+  "title": "The tram line opens",
+  "mustContain": [
+   "Marker 1 for picture-srcset sits in the article body.",
+   "Marker 2 for picture-srcset sits in the article body."
+  ],
+  "mustNotContain": [
+   "Subscribe now for only 1 a week",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 1,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Old Town Gazette",
+  "year": null
+ },
+ {
+  "name": "old-table-layout",
+  "title": "My trip along the coast railway",
+  "mustContain": [
+   "Marker 1 for old-table-layout sits in the article body.",
+   "Marker 2 for old-table-layout sits in the article body.",
+   "Train timetables are a quiet miracle of coordinati"
+  ],
+  "mustNotContain": [
+   "Guestbook",
+   "Visitors since 1999"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": null,
+  "year": null
+ },
+ {
+  "name": "br-separated-text",
+  "title": "Notes from the allotment",
+  "mustContain": [
+   "Marker 1 for br-separated-text sits in the article body.",
+   "Marker 2 for br-separated-text sits in the article body."
+  ],
+  "mustNotContain": [
+   "About us Careers Contact Privacy policy Terms of use"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": null,
+  "year": null
+ },
+ {
+  "name": "recipe-jsonld",
+  "title": "Slow onion soup with barley",
+  "mustContain": [
+   "Marker 1 for recipe-jsonld sits in the article body.",
+   "Marker 2 for recipe-jsonld sits in the article body.",
+   "pearl barley, rinsed"
+  ],
+  "mustNotContain": [
+   "Advertisement",
+   "Home Sections World Business Culture Opinion Sign in",
+   "Print recipe"
+  ],
+  "minImages": 0,
+  "author": "Noor Haddad",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Kitchen Table",
+  "year": null
+ },
+ {
+  "name": "github-readme",
+  "title": "harbour-feed: a tiny timetable parser",
+  "mustContain": [
+   "Marker 1 for github-readme sits in the article body.",
+   "Marker 2 for github-readme sits in the article body.",
+   "harbour-feed parse timetable.csv"
+  ],
+  "mustNotContain": [
+   "Pull requests 1",
+   "No releases published",
+   "Terms Privacy Security"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": true,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "GitHub",
+  "year": null
+ },
+ {
+  "name": "homepage-link-list",
+  "title": "The Daily Quay",
+  "mustContain": [],
+  "mustNotContain": [
+   "We use cookies to improve your experience. Accept all cookies"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "titleOnly",
+  "kind": "article",
+  "siteName": "The Daily Quay",
+  "year": null
+ },
+ {
+  "name": "japanese-article",
+  "title": "港町の朝市について",
+  "mustContain": [
+   "Marker 1 for japanese-article sits in the article body.",
+   "Marker 2 for japanese-article sits in the article body.",
+   "防波堤を越えていきます"
+  ],
+  "mustNotContain": [
+   "ログイン",
+   "著作権"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "港だより",
+  "year": null
+ },
+ {
+  "name": "arabic-article",
+  "title": "سوق الميناء في الصباح",
+  "mustContain": [
+   "Marker 1 for arabic-article sits in the article body.",
+   "Marker 2 for arabic-article sits in the article body.",
+   "حاجز الأمواج"
+  ],
+  "mustNotContain": [
+   "تسجيل الدخول",
+   "جميع الحقوق محفوظة"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "أخبار الميناء",
+  "year": null
+ },
+ {
+  "name": "interview-qa",
+  "title": "In conversation with a mapmaker",
+  "mustContain": [
+   "Marker 1 for interview-qa sits in the article body.",
+   "Marker 2 for interview-qa sits in the article body.",
+   "What did you learn from map number 3?"
+  ],
+  "mustNotContain": [
+   "Related stories you might have missed",
+   "About us Careers Contact Privacy policy Terms of use"
+  ],
+  "minImages": 0,
+  "author": "Jonas Feld",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Paper Atlas",
+  "year": null
+ },
+ {
+  "name": "poetry-line-breaks",
+  "title": "Low tide, a poem",
+  "mustContain": [
+   "Marker 1 for poetry-line-breaks sits in the article body.",
+   "Marker 2 for poetry-line-breaks sits in the article body.",
+   "rope, stone, a shoe, the moon."
+  ],
+  "mustNotContain": [
+   "Share on Facebook Share on Twitter Copy link",
+   "Submit"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Tidelines Poetry",
+  "year": null
+ },
+ {
+  "name": "longform-footnotes",
+  "title": "On archives that forget",
+  "mustContain": [
+   "Marker 1 for longform-footnotes sits in the article body.",
+   "Marker 2 for longform-footnotes sits in the article body."
+  ],
+  "mustNotContain": [
+   "Subscribe now for only 1 a week",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": "Hana Sato",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Long Read Quarterly",
+  "year": null
+ },
+ {
+  "name": "live-blog",
+  "title": "Storm updates: the tide peaks at noon",
+  "mustContain": [
+   "Marker 1 for live-blog sits in the article body.",
+   "Marker 2 for live-blog sits in the article body."
+  ],
+  "mustNotContain": [
+   "Advertisement",
+   "We use cookies to improve your experience. Accept all cookies"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "The Daily Quay",
+  "year": null
+ },
+ {
+  "name": "press-release",
+  "title": "Harbour Authority announces new ferry route",
+  "mustContain": [
+   "Marker 1 for press-release sits in the article body.",
+   "Marker 2 for press-release sits in the article body."
+  ],
+  "mustNotContain": [
+   "Skip to main content",
+   "Accessibility statement"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Harbour Authority Newsroom",
+  "year": null
+ },
+ {
+  "name": "product-review",
+  "title": "Review: the Quayside folding bike",
+  "mustContain": [
+   "Marker 1 for product-review sits in the article body.",
+   "Marker 2 for product-review sits in the article body.",
+   "Folds in under ten seconds"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "About us Careers Contact Privacy policy Terms of use"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Gear Test",
+  "year": null
+ },
+ {
+  "name": "amp-page",
+  "title": "Bees choose a new home",
+  "mustContain": [
+   "Marker 1 for amp-page sits in the article body.",
+   "Marker 2 for amp-page sits in the article body."
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "About us Careers Contact Privacy policy Terms of use"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Nature Wire",
+  "year": null
+ },
+ {
+  "name": "email-newsletter-archive",
+  "title": "Issue 42: Maps, ferries and soup",
+  "mustContain": [
+   "Marker 1 for email-newsletter-archive sits in the article body.",
+   "Marker 2 for email-newsletter-archive sits in the article body."
+  ],
+  "mustNotContain": [
+   "View this email in your browser",
+   "Unsubscribe from this list"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": null,
+  "year": null
+ },
+ {
+  "name": "hugo-personal-blog",
+  "title": "Why I walk to work",
+  "mustContain": [
+   "Marker 1 for hugo-personal-blog sits in the article body.",
+   "Marker 2 for hugo-personal-blog sits in the article body."
+  ],
+  "mustNotContain": [
+   "Built with Hugo",
+   "Projects"
+  ],
+  "minImages": 0,
+  "author": "Ana Lopes",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": null,
+  "year": 2022
+ },
+ {
+  "name": "community-post",
+  "title": "I rebuilt my grandfather's workbench",
+  "mustContain": [
+   "Marker 1 for community-post sits in the article body.",
+   "Marker 2 for community-post sits in the article body."
+  ],
+  "mustNotContain": [
+   "About Community",
+   "Join the conversation: 248 comments",
+   "what finish did you use"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Threadit",
+  "year": null
+ },
+ {
+  "name": "data-table-fares",
+  "title": "Ferry fares for 2026",
+  "mustContain": [
+   "Marker 1 for data-table-fares sits in the article body.",
+   "Marker 2 for data-table-fares sits in the article body.",
+   "Route 12",
+   "Fares by route"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": true,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Harbour Authority",
+  "year": null
+ },
+ {
+  "name": "nested-blockquotes",
+  "title": "What the letters say",
+  "mustContain": [
+   "Marker 1 for nested-blockquotes sits in the article body.",
+   "Marker 2 for nested-blockquotes sits in the article body.",
+   "Dear Clara, the tram finally runs",
+   "never pay for itself"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": true,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Archive Stories",
+  "year": null
+ },
+ {
+  "name": "code-tutorial",
+  "title": "Parsing CSV without a library",
+  "mustContain": [
+   "Marker 1 for code-tutorial sits in the article body.",
+   "Marker 2 for code-tutorial sits in the article body.",
+   "def read_rows(text):",
+   "state = INSIDE if state == OUTSIDE else OUTSIDE"
+  ],
+  "mustNotContain": [
+   "Sign up for our daily newsletter and never miss a story",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": "Kofi Mensah",
+  "hasCode": true,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Byte Sized",
+  "year": 2025
+ },
+ {
+  "name": "photo-essay",
+  "title": "Mountain huts in winter",
+  "mustContain": [
+   "Marker 1 for photo-essay sits in the article body.",
+   "Marker 2 for photo-essay sits in the article body."
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 6,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Wide Angle",
+  "year": null
+ },
+ {
+  "name": "headings-sections",
+  "title": "A field guide to train timetables",
+  "mustContain": [
+   "Marker 1 for headings-sections sits in the article body.",
+   "Marker 2 for headings-sections sits in the article body.",
+   "Part 4"
+  ],
+  "mustNotContain": [
+   "Trending now: the ten best gadgets of the year",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": "Esme Ward",
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Rail Notes",
+  "year": null
+ },
+ {
+  "name": "hidden-elements",
+  "title": "The quiet work of archivists",
+  "mustContain": [
+   "Marker 1 for hidden-elements sits in the article body.",
+   "Marker 2 for hidden-elements sits in the article body."
+  ],
+  "mustNotContain": [
+   "Hidden promotional text",
+   "Another hidden block",
+   "Sign up for our daily newsletter and never miss a story"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Records Review",
+  "year": null
+ },
+ {
+  "name": "itemprop-article-body",
+  "title": "Learning a language at forty",
+  "mustContain": [
+   "Marker 1 for itemprop-article-body sits in the article body.",
+   "Marker 2 for itemprop-article-body sits in the article body."
+  ],
+  "mustNotContain": [
+   "Trending now: the ten best gadgets of the year",
+   "Most popular",
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Midlife Magazine",
+  "year": null
+ },
+ {
+  "name": "multi-page-first",
+  "title": "The ferry that never sank (page 1 of 3)",
+  "mustContain": [
+   "Marker 1 for multi-page-first sits in the article body.",
+   "Marker 2 for multi-page-first sits in the article body."
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "History Today Weekly",
+  "year": null
+ },
+ {
+  "name": "article-with-links",
+  "title": "A reading list for slow evenings",
+  "mustContain": [
+   "Marker 1 for article-with-links sits in the article body.",
+   "Marker 2 for article-with-links sits in the article body.",
+   "this book"
+  ],
+  "mustNotContain": [
+   "Link 11"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Shelf Life",
+  "year": null
+ },
+ {
+  "name": "windows-1252-encoding",
+  "title": "Café notes from the old quarter",
+  "mustContain": [
+   "Marker 1 for windows-1252-encoding sits in the article body.",
+   "Marker 2 for windows-1252-encoding sits in the article body.",
+   "très bon café au lait"
+  ],
+  "mustNotContain": [
+   "Accueil"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": null,
+  "year": null
+ },
+ {
+  "name": "cookie-consent-overlay",
+  "title": "What the river carries",
+  "mustContain": [
+   "Marker 1 for cookie-consent-overlay sits in the article body.",
+   "Marker 2 for cookie-consent-overlay sits in the article body."
+  ],
+  "mustNotContain": [
+   "We use cookies to improve your experience. Accept all cookies"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Valley Post",
+  "year": null
+ },
+ {
+  "name": "podcast-show-notes",
+  "title": "Episode 12: The keeper of the timetables",
+  "mustContain": [
+   "Marker 1 for podcast-show-notes sits in the article body.",
+   "Marker 2 for podcast-show-notes sits in the article body.",
+   "How a timetable is built"
+  ],
+  "mustNotContain": [
+   "Home Sections World Business Culture Opinion Sign in",
+   "Apple Podcasts Spotify RSS"
+  ],
+  "minImages": 0,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Slow Signals Podcast",
+  "year": null
+ },
+ {
+  "name": "figure-with-caption",
+  "title": "Seeds that wait for rain",
+  "mustContain": [
+   "Marker 1 for figure-with-caption sits in the article body.",
+   "Marker 2 for figure-with-caption sits in the article body.",
+   "Seeds in dry soil, before the first rain."
+  ],
+  "mustNotContain": [
+   "Trending now: the ten best gadgets of the year"
+  ],
+  "minImages": 1,
+  "author": null,
+  "hasCode": false,
+  "hasTable": false,
+  "hasQuote": false,
+  "completeness": "full",
+  "kind": "article",
+  "siteName": "Dry Garden",
+  "year": null
+ }
+]

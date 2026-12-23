@@ -1,0 +1,61 @@
+{
+  "afterFetchCounts" : {
+    "all" : 1860,
+    "archive" : 463,
+    "needsAttention" : 115,
+    "unread" : 1397,
+    "waiting" : 0
+  },
+  "afterImportCounts" : {
+    "all" : 1860,
+    "archive" : 463,
+    "needsAttention" : 1,
+    "unread" : 1397,
+    "waiting" : 1844
+  },
+  "edgeCases" : {
+    "dead" : "failed\/article\/-\/The page is gone (error 404).",
+    "paid" : "ready\/article\/partial\/",
+    "photo-article" : "ready\/article\/full\/",
+    "report.pdf" : "ready\/pdf\/full\/",
+    "watch" : "ready\/video\/full\/"
+  },
+  "exportFiles" : 34,
+  "exportImages" : 4,
+  "exports" : {
+    "bookmarks" : 10,
+    "csv" : 10,
+    "html" : 10,
+    "markdown" : 10
+  },
+  "highlightExportHasNote" : true,
+  "highlightExportHasQuote" : true,
+  "mainThreadLongestStallMs" : 4,
+  "mainThreadStallsOver100ms" : 0,
+  "offlineHighlightsRendered" : 1,
+  "offlineImagesLoadable" : 2,
+  "offlineRenderCharacters" : 846,
+  "photoImageFilesOnDisk" : 2,
+  "photoImagesStored" : 2,
+  "routes" : {
+    "drop" : "ready\/full\/1min\/tags:",
+    "paste" : "ready\/full\/2min\/tags:",
+    "share" : "ready\/full\/2min\/tags:shared",
+    "shortcut" : "ready\/full\/1min\/tags:docs",
+    "urlScheme" : "ready\/full\/2min\/tags:bikes,work"
+  },
+  "searchMs" : [
+    14,
+    0,
+    17,
+    9
+  ],
+  "timings" : {
+    "fetchAllImportedSeconds" : 8,
+    "import2000Ms" : 528,
+    "listAllMs" : 46,
+    "savePasteMs" : 2,
+    "saveShortcutMs" : 0,
+    "saveURLSchemeMs" : 0
+  }
+}
