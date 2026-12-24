@@ -18,6 +18,7 @@
 		1864F6AD8716760C302018BF /* LaterlyStore in Frameworks */ = {isa = PBXBuildFile; productRef = 1925C4391B23D5E41B4ABF08 /* LaterlyStore */; };
 		19224FE135693A2961A179C1 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93CB9A82F2A02378E39F910C /* ShareViewController.swift */; };
 		1E8D4C24D5B03EC0F7EDBC6B /* LaterlyCore in Frameworks */ = {isa = PBXBuildFile; productRef = ABB245C284967AE71E7F173C /* LaterlyCore */; };
+		25F7EEC9DFA2D67EA1EC7B2A /* ShareQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB2521B1FDFB4F0919BA4F40 /* ShareQueueTests.swift */; };
 		26408122430F235607157B08 /* Assistant-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F840751CF53247BF612645BB /* Assistant-Variable.ttf */; };
 		29B43E06E976DEF6F35F0E12 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5A37ABE981D19D90C08A96 /* Sheets.swift */; };
 		2B483C81CF875303248CD51B /* ArticleRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1E7E9106273974F5153A70 /* ArticleRenderer.swift */; };
@@ -163,6 +164,7 @@
 		BA3AA08EC17F3466BA1E0CEA /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 		C11AE57C91E6CC153A2BA58D /* Laterly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Laterly.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C56B96E82384ED682B3267F2 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
+		CB2521B1FDFB4F0919BA4F40 /* ShareQueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareQueueTests.swift; sourceTree = "<group>"; };
 		CCA7786FCC2B2CF9F9452017 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		D2B6B544A579224263306461 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
 		D614862105F2D24068975503 /* LaterlyCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaterlyCommands.swift; sourceTree = "<group>"; };
@@ -411,6 +413,7 @@
 			isa = PBXGroup;
 			children = (
 				5276111C67B0DE9C7906807F /* OffscreenSnapshots.swift */,
+				CB2521B1FDFB4F0919BA4F40 /* ShareQueueTests.swift */,
 			);
 			path = SnapshotTests;
 			sourceTree = "<group>";
@@ -520,19 +523,15 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					19D16B9B53134C143DAAC3AE = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					1D4A3060DDD65D0DD30E9E5C = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					79AC7178E032CFE23624D8C1 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					BB09C32A8C02FBA644F28571 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -547,7 +546,7 @@
 			mainGroup = 0CF2D0809F88FA8BA66010D7;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				02698E02DEDB0EA737AEA75D /* XCRemoteSwiftPackageReference "macloving-kit" */,
+				621D3A83D4CC1725EA5997A9 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
 				6D83E3455415F0B627AE3FAF /* XCLocalSwiftPackageReference "Packages/LaterlyKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -678,6 +677,7 @@
 				992F83B2012D2F36009BA1FF /* ReaderPane.swift in Sources */,
 				6307B75B3D520DAD9A89E325 /* SaveLinkIntent.swift in Sources */,
 				8F7FD749ECA495D9222403F9 /* SettingsView.swift in Sources */,
+				25F7EEC9DFA2D67EA1EC7B2A /* ShareQueueTests.swift in Sources */,
 				29B43E06E976DEF6F35F0E12 /* Sheets.swift in Sources */,
 				C0D0D03FB28AF5853B61EDD4 /* SidebarView.swift in Sources */,
 				B02BB0624EABBB86C7D5BE55 /* StatusItem.swift in Sources */,
@@ -1029,7 +1029,7 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		02698E02DEDB0EA737AEA75D /* XCRemoteSwiftPackageReference "macloving-kit" */ = {
+		621D3A83D4CC1725EA5997A9 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
 			requirement = {
@@ -1042,12 +1042,12 @@
 /* Begin XCSwiftPackageProductDependency section */
 		063414EEBBA51344E19A0292 /* MaclovingOnboarding */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 02698E02DEDB0EA737AEA75D /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 621D3A83D4CC1725EA5997A9 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingOnboarding;
 		};
 		131EB656801C3998491AE187 /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 02698E02DEDB0EA737AEA75D /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 621D3A83D4CC1725EA5997A9 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 		138DDDCBA51FD747C1E7F928 /* LaterlyCore */ = {
@@ -1072,7 +1072,7 @@
 		};
 		43A34B3D15BD6D43AE7E1AC4 /* MaclovingOnboarding */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 02698E02DEDB0EA737AEA75D /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 621D3A83D4CC1725EA5997A9 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingOnboarding;
 		};
 		85068D8EA34EB790C2AEF933 /* LaterlyStore */ = {
@@ -1085,7 +1085,7 @@
 		};
 		952DB49ABF6363D41838356C /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 02698E02DEDB0EA737AEA75D /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 621D3A83D4CC1725EA5997A9 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 		ABB245C284967AE71E7F173C /* LaterlyCore */ = {

@@ -34,6 +34,18 @@ public struct ExtractedArticle: Sendable {
 /// length, commas and class names, pick the best container, add related siblings, drop navigation,
 /// adverts and other clutter, then turn what is left into structured blocks.
 public enum ArticleExtractor {
+    /// Extracts on a thread of its own with a full-size stack. Reading a page's tree is recursive, and the
+    /// threads Swift tasks run on have only about half a megabyte, too little for a deeply nested page.
+    public static func extractInBackground(html: String, url: URL) async -> ExtractedArticle {
+        await withCheckedContinuation { continuation in
+            let thread = Thread { continuation.resume(returning: extract(html: html, url: url)) }
+            thread.name = "Laterly article extraction"
+            thread.stackSize = 8 << 20
+            thread.qualityOfService = .utility
+            thread.start()
+        }
+    }
+
     public static func extract(html: String, url: URL) -> ExtractedArticle {
         let metaDocument = HTMLParser.parse(html)
         var baseURL = url
@@ -502,7 +514,7 @@ struct Grabber {
     private func replaceBreakRuns(in document: HTMLNode) {
         for br in document.elements("br") {
             guard let parent = br.parent, br.parent != nil else { continue }
-            guard let index = parent.children.firstIndex(where: { $0 === br }) else { continue }
+            guard let index = parent.position(of: br) else { continue }
             // Find the next element sibling, skipping whitespace text.
             var next = index + 1
             while next < parent.children.count, parent.children[next].isText, parent.children[next].text.collapsingWhitespace().isEmpty { next += 1 }
@@ -510,14 +522,14 @@ struct Grabber {
             // Remove the following <br>s and wrap the phrasing content after them into a <p>.
             let cursor = next
             while cursor < parent.children.count {
-                let child = parent.children[cursor]
+                let child = parent.child(at: cursor)
                 if child.tag == "br" || (child.isText && child.text.collapsingWhitespace().isEmpty) {
                     child.remove()
                 } else { break }
             }
             let paragraph = HTMLNode.element("p")
             while index + 1 < parent.children.count {
-                let child = parent.children[index + 1]
+                let child = parent.child(at: index + 1)
                 if child.tag == "br", let after = child.nextElementSibling, after.tag == "br" { break }
                 if !child.isText, !Grabber.phrasingTags.contains(child.tag), child.tag != "a" { break }
                 paragraph.append(child)
@@ -535,7 +547,7 @@ struct Grabber {
         var paragraph: HTMLNode?
         var index = 0
         while index < container.children.count {
-            let child = container.children[index]
+            let child = container.child(at: index)
             if isPhrasing(child) {
                 if paragraph == nil {
                     if child.isText, child.text.collapsingWhitespace().isEmpty {
@@ -669,8 +681,8 @@ struct Grabber {
         if !skipChildren, let first = node.children.first { return first }
         var current: HTMLNode? = node
         while let candidate = current {
-            if let parent = candidate.parent, let index = parent.children.firstIndex(where: { $0 === candidate }), index + 1 < parent.children.count {
-                return parent.children[index + 1]
+            if let parent = candidate.parent, let index = parent.position(of: candidate), index + 1 < parent.children.count {
+                return parent.child(at: index + 1)
             }
             current = candidate.parent
         }
@@ -679,7 +691,11 @@ struct Grabber {
 
     private func removeAndGetNext(_ node: HTMLNode) -> HTMLNode? {
         let next = nextNode(node, skipChildren: true)
+        let parent = node.parent
+        let index = parent?.position(of: node)
         node.remove()
+        // The next sibling has moved into this node's place.
+        if let parent, let index, index < parent.children.count { _ = parent.child(at: index) }
         return next
     }
 
@@ -912,7 +928,8 @@ struct BlockBuilder {
             return [.heading(level: min(max(level, 2), 4), runs: runs)] + spill
         case "blockquote":
             let inner = blocks(in: node)
-            return inner.isEmpty ? [] : [.quote(blocks: inner)]
+            if inner.isEmpty || isNestedTooDeep(node) { return inner }
+            return [.quote(blocks: inner)]
         case "ul", "ol":
             var items: [[Block]] = []
             for item in node.elementChildren {
@@ -924,7 +941,8 @@ struct BlockBuilder {
                 }
             }
             guard !items.isEmpty else { return [] }
-            let start = Int(node.attribute("start") ?? "") ?? 1
+            if isNestedTooDeep(node) { return items.flatMap { $0 } }
+            let start = PageNumber.int(node.attribute("start"), in: -1_000_000...1_000_000) ?? 1
             return [.list(ordered: node.tag == "ol", start: start, items: items)]
         case "pre":
             var text = ""
@@ -976,6 +994,12 @@ struct BlockBuilder {
         default:
             return blocks(in: node)
         }
+    }
+
+    /// Quotes and lists nested past any use keep their text and lose the nesting: the stored JSON can only be
+    /// read back to a limited depth.
+    private func isNestedTooDeep(_ node: HTMLNode) -> Bool {
+        node.ancestors.count { ["blockquote", "ul", "ol"].contains($0.tag) } >= 16
     }
 
     private func table(_ node: HTMLNode) -> [Block] {
@@ -1031,8 +1055,9 @@ struct BlockBuilder {
     }
 
     func imageBlock(_ img: HTMLNode, picture: HTMLNode?) -> ArticleImage? {
-        let width = Int(img.attribute("width")?.filter(\.isNumber) ?? "")
-        let height = Int(img.attribute("height")?.filter(\.isNumber) ?? "")
+        // The reader lays pictures out at this size until they load.
+        let width = PageNumber.int(img.attribute("width")?.filter(\.isNumber), in: 0...20_000)
+        let height = PageNumber.int(img.attribute("height")?.filter(\.isNumber), in: 0...20_000)
         if let width, let height, width <= 48, height <= 48 { return nil }
         var candidates: [(String, Int)] = []
         if let picture {
@@ -1065,7 +1090,7 @@ struct BlockBuilder {
             if pieces.count > 1 {
                 let descriptor = pieces[1].lowercased()
                 if descriptor.hasSuffix("w") { weight = Int(descriptor.dropLast()) ?? 1 }
-                else if descriptor.hasSuffix("x") { weight = Int((Double(descriptor.dropLast()) ?? 1) * 1000) }
+                else if descriptor.hasSuffix("x") { weight = PageNumber.int((Double(descriptor.dropLast()) ?? 1) * 1000, max: 1_000_000) ?? 1 }
             }
             return (String(url), weight)
         }

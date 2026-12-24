@@ -83,10 +83,14 @@ public enum Importer {
         var links: [ImportedLink] = []
         var skipped = 0
         var format: ImportFormat?
+        // Small files can unpack to a great deal; a real export is a few megabytes.
+        var budget = 256 * 1024 * 1024
         for entry in zip.entries where !entry.name.hasPrefix("__MACOSX") {
             let lower = entry.name.lowercased()
             guard lower.hasSuffix(".csv") || lower.hasSuffix(".html") || lower.hasSuffix(".htm") else { continue }
             guard let bytes = try? zip.extract(entry) else { continue }
+            budget -= bytes.count
+            guard budget >= 0 else { throw ImportError.unreadable }
             if let part = try? read(data: bytes, filename: entry.name) {
                 links += part.links
                 skipped += part.skipped
@@ -161,10 +165,10 @@ public enum Importer {
                 if !row.allSatisfy({ $0.trimmingCharacters(in: .whitespaces).isEmpty }) { skipped += 1 }
                 continue
             }
-            var link = ImportedLink(url: url, title: value(titleColumn))
+            var link = ImportedLink(url: url, title: value(titleColumn).map { format == .laterlyCSV ? CSV.unguarded($0) : $0 })
             if link.title == link.url.absoluteString { link.title = nil }
             link.savedAt = value(dateColumn).flatMap(parseImportDate)
-            link.tags = splitTags(value(tagsColumn), format: format)
+            link.tags = splitTags(value(tagsColumn).map { format == .laterlyCSV ? CSV.unguarded($0) : $0 }, format: format)
             switch format {
             case .pocketCSV:
                 link.isArchived = value(statusColumn)?.lowercased() == "archive"
@@ -364,8 +368,22 @@ public enum CSV {
         return rows
     }
 
+    /// Titles and texts come from web pages. A spreadsheet runs a cell that starts like a formula, so those get
+    /// a leading apostrophe, which `unguarded` takes off again when Laterly reads its own file.
+    static func guarded(_ value: String) -> String {
+        guard let first = value.unicodeScalars.first else { return value }
+        return "=+-@\t\r".unicodeScalars.contains(first) ? "'" + value : value
+    }
+
+    static func unguarded(_ value: String) -> String {
+        guard value.hasPrefix("'"), let second = value.unicodeScalars.dropFirst().first,
+              "=+-@\t\r".unicodeScalars.contains(second) else { return value }
+        return String(value.dropFirst())
+    }
+
     public static func escape(_ value: String) -> String {
-        if value.contains(",") || value.contains("\"") || value.contains("\n") || value.contains("\r") {
+        // Unicode scalars, because Swift reads "\r\n" as one character that equals neither of its halves.
+        if value.unicodeScalars.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" }) {
             return "\"" + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
         }
         return value

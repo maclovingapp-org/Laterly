@@ -28,6 +28,8 @@ public actor FetchQueue {
     let documentsFolder: URL
     let maxConcurrent: Int
     let perHostSpacing: TimeInterval
+    /// How long to wait before looking again after a fetch said there's no connection.
+    let offlineRecheck: TimeInterval
 
     private var running: [Int64: (host: String, task: Task<Void, Never>)] = [:]
     private var lastRequest: [String: Date] = [:]
@@ -41,13 +43,14 @@ public actor FetchQueue {
     private var imageCacheLimit: Int
 
     public init(store: LibraryStore, fetcher: PageFetcher = PageFetcher(), images: ImageStore, documentsFolder: URL,
-                maxConcurrent: Int = 3, perHostSpacing: TimeInterval = 1.0, imageCacheLimit: Int = 2 * 1024 * 1024 * 1024) {
+                maxConcurrent: Int = 3, perHostSpacing: TimeInterval = 1.0, offlineRecheck: TimeInterval = 30, imageCacheLimit: Int = 2 * 1024 * 1024 * 1024) {
         self.store = store
         self.fetcher = fetcher
         self.images = images
         self.documentsFolder = documentsFolder
         self.maxConcurrent = maxConcurrent
         self.perHostSpacing = perHostSpacing
+        self.offlineRecheck = offlineRecheck
         self.imageCacheLimit = imageCacheLimit
     }
 
@@ -182,6 +185,22 @@ public actor FetchQueue {
         scheduleWake(after: max(next.timeIntervalSinceNow, 1))
     }
 
+    /// A fetch found no connection. The network watcher only speaks up when something changes, so without a
+    /// second look a brief drop it never noticed would stop the queue until the next launch.
+    private func wentOffline() {
+        guard isOnline else { return }
+        isOnline = false
+        Task { [weak self, offlineRecheck] in
+            try? await Task.sleep(for: .seconds(offlineRecheck))
+            await self?.checkConnection()
+        }
+    }
+
+    private func checkConnection() {
+        guard started, !isOnline, pathMonitor?.currentPath.status ?? .satisfied == .satisfied else { return }
+        setOnline(true)
+    }
+
     private func reportStatus() {
         guard let statusHandler else { return }
         let waiting = (try? store.counts().waiting) ?? 0
@@ -203,7 +222,7 @@ public actor FetchQueue {
         } catch let failure as FetchFailure {
             if failure == .offline {
                 try? store.retry([job.id])
-                isOnline = false
+                wentOffline()
             } else {
                 try? store.markFailed(job.id, reason: failure.reason, gone: failure.isGone)
             }

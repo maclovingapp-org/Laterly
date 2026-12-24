@@ -13,6 +13,8 @@ public final class HTMLNode {
     public var text: String
     public private(set) var children: [HTMLNode] = []
     public private(set) weak var parent: HTMLNode?
+    /// Where this node was last seen among its parent's children: a hint for `position(of:)`, never trusted.
+    private var lastPosition = 0
 
     init(kind: Kind, tag: String = "", attributes: [String: String] = [:], text: String = "") {
         self.kind = kind
@@ -35,22 +37,53 @@ public final class HTMLNode {
     public var id: String { attributes["id"] ?? "" }
     public var className: String { attributes["class"] ?? "" }
 
+    // MARK: Positions
+
+    /// A child's index. Pages can have tens of thousands of siblings, and reading walks them one by one, so
+    /// scanning from the start each time takes minutes. Looks where the child was last seen, then first, then
+    /// outward from there.
+    func position(of child: HTMLNode) -> Int? {
+        let count = children.count
+        let hint = min(child.lastPosition, count)
+        func found(_ index: Int) -> Int { child.lastPosition = index; return index }
+        if hint < count, children[hint] === child { return hint }
+        if count > 0, children[0] === child { return found(0) }
+        var low = hint - 1
+        var high = hint
+        while low >= 0 || high < count {
+            if low >= 0, children[low] === child { return found(low) }
+            if high < count, children[high] === child { return found(high) }
+            low -= 1
+            high += 1
+        }
+        return nil
+    }
+
+    /// The child at `index`, noting its position so that moving or removing it next is quick.
+    func child(at index: Int) -> HTMLNode {
+        let child = children[index]
+        child.lastPosition = index
+        return child
+    }
+
     // MARK: Tree editing
 
     public func append(_ child: HTMLNode) {
         child.parent?.removeChild(child)
         child.parent = self
+        child.lastPosition = children.count
         children.append(child)
     }
 
     public func insert(_ child: HTMLNode, at index: Int) {
         child.parent?.removeChild(child)
         child.parent = self
-        children.insert(child, at: min(max(index, 0), children.count))
+        child.lastPosition = min(max(index, 0), children.count)
+        children.insert(child, at: child.lastPosition)
     }
 
     public func removeChild(_ child: HTMLNode) {
-        if let index = children.firstIndex(where: { $0 === child }) {
+        if let index = position(of: child) {
             children.remove(at: index)
             child.parent = nil
         }
@@ -60,22 +93,25 @@ public final class HTMLNode {
 
     /// Replaces this node with its children (keeps the content, drops the wrapper).
     public func unwrap() {
-        guard let parent, let index = parent.children.firstIndex(where: { $0 === self }) else { return }
+        guard let parent, let index = parent.position(of: self) else { return }
         let moving = children
-        parent.children.remove(at: index)
         self.parent = nil
         for (offset, child) in moving.enumerated() {
             child.parent = parent
-            parent.children.insert(child, at: index + offset)
+            child.lastPosition = index + offset
         }
+        parent.children.replaceSubrange(index...index, with: moving)
         children.removeAll()
     }
 
     /// Replaces this node with `other` in its parent.
     public func replace(with other: HTMLNode) {
-        guard let parent, let index = parent.children.firstIndex(where: { $0 === self }) else { return }
+        guard let parent else { return }
         other.parent?.removeChild(other)
+        // Taking `other` out can shift this node, when both have the same parent.
+        guard let index = parent.position(of: self) else { return }
         parent.children[index] = other
+        other.lastPosition = index
         other.parent = parent
         self.parent = nil
     }
@@ -100,12 +136,12 @@ public final class HTMLNode {
     public var elementChildren: [HTMLNode] { children.filter(\.isElement) }
 
     public var previousElementSibling: HTMLNode? {
-        guard let siblings = parent?.children, let index = siblings.firstIndex(where: { $0 === self }) else { return nil }
+        guard let siblings = parent?.children, let index = parent?.position(of: self) else { return nil }
         return siblings[..<index].last(where: \.isElement)
     }
 
     public var nextElementSibling: HTMLNode? {
-        guard let siblings = parent?.children, let index = siblings.firstIndex(where: { $0 === self }) else { return nil }
+        guard let siblings = parent?.children, let index = parent?.position(of: self) else { return nil }
         return siblings[(index + 1)...].first(where: \.isElement)
     }
 

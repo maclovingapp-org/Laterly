@@ -14,7 +14,7 @@ let package = Package(
         .library(name: "LaterlyServices", targets: ["LaterlyServices"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/groue/GRDB.swift", exact: "7.12.0"),
+        .package(url: "https://github.com/groue/GRDB.swift", exact: "7.12.1"),
     ],
     targets: [
         .target(name: "LaterlyCore"),

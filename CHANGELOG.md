@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1 — 2026-12-24
+
+- A badly made or hostile page can no longer crash Laterly, including at every launch.
+- One site that drops the connection no longer stops the rest of your links from loading.
+- Fetch Again never replaces a saved article with nothing.
+- Links you share while the library can't open are kept and added later.
+- Endless downloads and gigantic pictures are stopped.
+
 ## 2.0.0 — 2026-12-19
 
 - Laterly has a new look: saved links are paper cards on a calm blue-grey desk, in light and dark.

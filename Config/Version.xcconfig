@@ -1,7 +1,7 @@
 // Laterly version settings.
 
 // User-visible version (CFBundleShortVersionString). Set for each release.
-MARKETING_VERSION = 2.0.0
+MARKETING_VERSION = 2.0.1
 // Build number (CFBundleVersion). Release builds get theirs from Macloving.
 CURRENT_PROJECT_VERSION = 1
 

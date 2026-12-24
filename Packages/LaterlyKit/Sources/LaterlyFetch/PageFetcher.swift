@@ -80,7 +80,12 @@ public struct PageFetcher: Sendable {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await session.data(for: request)
+            (data, response) = try await LimitedLoader.load(request, session: session) { response in
+                let mime = (response.mimeType ?? "").lowercased()
+                return mime.contains("html") || mime.hasPrefix("text/") ? Self.maxHTMLBytes : Self.maxBytes
+            }
+        } catch is LimitedLoader.TooLarge {
+            throw FetchFailure.tooLarge
         } catch let error as URLError {
             throw Self.failure(for: error)
         }
@@ -89,7 +94,6 @@ public struct PageFetcher: Sendable {
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
             throw FetchFailure.http(http.statusCode)
         }
-        guard data.count <= Self.maxBytes else { throw FetchFailure.tooLarge }
         let mime = (response.mimeType ?? "").lowercased()
         let sniffedPDF = data.prefix(5) == Data("%PDF-".utf8)
         if mime == "application/pdf" || sniffedPDF {
@@ -109,14 +113,16 @@ public struct PageFetcher: Sendable {
         } else {
             html = HTMLParser.decode(data, httpCharset: response.textEncodingName)
         }
-        let article = await Task.detached(priority: .utility) { ArticleExtractor.extract(html: html, url: finalURL) }.value
+        let article = await ArticleExtractor.extractInBackground(html: html, url: finalURL)
         return .article(article, finalURL: finalURL)
     }
 
     static func failure(for error: URLError) -> FetchFailure {
         switch error.code {
-        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff: .offline
+        case .notConnectedToInternet, .dataNotAllowed, .internationalRoamingOff: .offline
         case .timedOut: .timedOut
+        // Usually this one server hanging up. Taking it for "offline" stopped every other link too.
+        case .networkConnectionLost: .unreachable("The site closed the connection. Laterly tries again later.")
         case .cannotFindHost, .dnsLookupFailed: .unreachable("The site's address couldn't be found.")
         case .cannotConnectToHost: .unreachable("The site couldn't be reached.")
         case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate, .serverCertificateNotYetValid,

@@ -11,6 +11,7 @@ public struct ImageStore: Sendable {
     /// Longest side kept, in pixels (enough for a Retina reading column).
     public static let maxPixelSize = 1800
     static let maxDownloadBytes = 25 * 1024 * 1024
+    static let maxPixels = 200_000_000.0
 
     public init(root: URL, session: URLSession = PageFetcher.makeSession()) {
         self.root = root
@@ -51,13 +52,7 @@ public struct ImageStore: Sendable {
     }
 
     func storeOne(_ source: String, folder: URL, linkId: Int64, referer: URL?) async -> Saved? {
-        guard !Task.isCancelled, let url = URL(string: source) else { return nil }
-        var request = URLRequest(url: url)
-        request.setValue("image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8", forHTTPHeaderField: "Accept")
-        if let referer { request.setValue(referer.absoluteString, forHTTPHeaderField: "Referer") }
-        guard let (data, response) = try? await session.data(for: request),
-              (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
-              data.count <= Self.maxDownloadBytes else { return nil }
+        guard !Task.isCancelled, let data = await download(source, referer: referer) else { return nil }
         guard let encoded = Self.downsample(data) else { return nil }
         let name = Self.fileName(for: source) + "." + encoded.fileExtension
         let target = folder.appendingPathComponent(name)
@@ -67,6 +62,31 @@ public struct ImageStore: Sendable {
             return nil
         }
         return Saved(source: source, file: "\(linkId)/\(name)", bytes: encoded.data.count)
+    }
+
+    private func download(_ source: String, referer: URL?) async -> Data? {
+        guard let url = URL(string: source), let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else { return nil }
+        var request = URLRequest(url: url)
+        request.setValue("image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8", forHTTPHeaderField: "Accept")
+        if let value = referer.flatMap({ Self.refererValue(page: $0, image: url) }) { request.setValue(value, forHTTPHeaderField: "Referer") }
+        guard let (data, response) = try? await LimitedLoader.load(request, session: session, limit: { _ in Self.maxDownloadBytes }),
+              (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true else { return nil }
+        return data
+    }
+
+    /// What a browser sends by default: the page's address to its own site, only its origin to other sites, and
+    /// nothing from a secure page to an insecure one. A saved address can hold a private token.
+    static func refererValue(page: URL, image: URL) -> String? {
+        guard var parts = URLComponents(url: page, resolvingAgainstBaseURL: true), let scheme = parts.scheme?.lowercased() else { return nil }
+        if scheme == "https", image.scheme?.lowercased() != "https" { return nil }
+        parts.user = nil
+        parts.password = nil
+        parts.fragment = nil
+        if scheme != image.scheme?.lowercased() || page.host()?.lowercased() != image.host()?.lowercased() || page.port != image.port {
+            parts.percentEncodedPath = "/"
+            parts.percentEncodedQuery = nil
+        }
+        return parts.string
     }
 
     static func fileName(for source: String) -> String {
@@ -89,7 +109,9 @@ public struct ImageStore: Sendable {
         let height = properties[kCGImagePropertyPixelHeight] as? Int ?? 0
         // Tracking pixels and spacers.
         if width > 0, height > 0, width <= 4 || height <= 4 { return nil }
-        if keepAnimation, type == UTType.gif.identifier, CGImageSourceGetCount(source) > 1, data.count < 3 * 1024 * 1024 {
+        // A small file can claim dimensions that need gigabytes of memory to decode.
+        guard Double(width) * Double(height) <= Self.maxPixels else { return nil }
+        if keepAnimation, type == UTType.gif.identifier, max(width, height) <= 4096, CGImageSourceGetCount(source) > 1, data.count < 3 * 1024 * 1024 {
             return Encoded(data: data, fileExtension: "gif")
         }
         let options: [CFString: Any] = [
@@ -113,12 +135,7 @@ public struct ImageStore: Sendable {
 
     /// A small picture for the card (480 px), kept apart from the article images and never evicted.
     public func storeThumbnail(_ source: String, linkId: Int64, referer: URL? = nil) async -> String? {
-        guard let url = URL(string: source) else { return nil }
-        var request = URLRequest(url: url)
-        if let referer { request.setValue(referer.absoluteString, forHTTPHeaderField: "Referer") }
-        guard let (data, response) = try? await session.data(for: request),
-              (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
-              data.count <= Self.maxDownloadBytes,
+        guard let data = await download(source, referer: referer),
               let encoded = Self.downsample(data, maxPixelSize: 480, keepAnimation: false) else { return nil }
         let folder = root.appendingPathComponent("thumbs", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

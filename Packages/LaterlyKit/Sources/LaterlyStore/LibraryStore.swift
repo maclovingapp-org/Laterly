@@ -263,7 +263,10 @@ public final class LibraryStore: Sendable {
 
     public func storePage(_ page: StoredPage, for id: Int64, now: Date = Date()) throws {
         try writer.write { db in
-            guard let row = try Row.fetchOne(db, sql: "SELECT hasOwnTitle, title, url FROM link WHERE id = ?", arguments: [id]) else { return }
+            guard let row = try Row.fetchOne(db, sql: "SELECT hasOwnTitle, title, url, completeness FROM link WHERE id = ?", arguments: [id]) else { return }
+            // Fetching an article again can find only a sign-in page or an empty shell. The copy stays.
+            if page.completeness == .titleOnly, let stored = row["completeness"] as String?, stored != Completeness.titleOnly.rawValue,
+               try Self.keepStoredCopy(id, reason: nil, db: db) { return }
             let hasOwnTitle: Bool = row["hasOwnTitle"]
             var title: String = row["title"]
             if let fetched = page.title?.collapsingWhitespace().nilIfEmpty, !hasOwnTitle || title == (row["url"] as String) {
@@ -299,6 +302,8 @@ public final class LibraryStore: Sendable {
     /// Records a failed fetch. `gone` (404, 410) stops automatic retries after a few attempts.
     public func markFailed(_ id: Int64, reason: String, gone: Bool, now: Date = Date()) throws {
         try writer.write { db in
+            // A page that was fetched before keeps its stored copy, which matters most once the page is gone.
+            if try Self.keepStoredCopy(id, reason: reason, db: db) { return }
             let attempts = (try Int.fetchOne(db, sql: "SELECT attempts FROM link WHERE id = ?", arguments: [id]) ?? 0) + 1
             let delays: [TimeInterval] = [15 * 60, 60 * 60, 6 * 3600, 24 * 3600, 3 * 86400]
             let giveUp = gone ? attempts >= 3 : attempts > delays.count
@@ -306,6 +311,16 @@ public final class LibraryStore: Sendable {
             try db.execute(sql: "UPDATE link SET state = ?, failureReason = ?, attempts = ?, nextAttemptAt = ? WHERE id = ?",
                            arguments: [giveUp && gone ? "gone" : "failed", reason, attempts, next, id])
         }
+    }
+
+    /// Puts a link that was being fetched again back to "ready" if it still has its article or document.
+    private static func keepStoredCopy(_ id: Int64, reason: String?, db: Database) throws -> Bool {
+        guard try Int.fetchOne(db, sql: "SELECT 1 FROM article WHERE linkId = ? AND (content IS NOT NULL OR documentFile IS NOT NULL)",
+                               arguments: [id]) != nil,
+              let completeness = try String.fetchOne(db, sql: "SELECT completeness FROM link WHERE id = ?", arguments: [id]),
+              completeness != Completeness.titleOnly.rawValue else { return false }
+        try db.execute(sql: "UPDATE link SET state = 'ready', failureReason = ?, nextAttemptAt = NULL WHERE id = ?", arguments: [reason, id])
+        return true
     }
 
     /// "Try Again": back to the front of the queue.

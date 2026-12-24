@@ -62,9 +62,9 @@ public enum ExportWriters {
         var lines = [CSV.row(csvHeader)]
         for item in items {
             lines.append(CSV.row([
-                item.url, item.title, item.siteName ?? "", item.author ?? "", iso(item.savedAt), item.publishedAt.map(iso) ?? "",
-                item.tags.joined(separator: "|"), item.isArchived ? "archive" : "unread", item.isStarred ? "true" : "false",
-                item.readingMinutes.map(String.init) ?? "", item.excerpt ?? "", String(item.id),
+                item.url, CSV.guarded(item.title), CSV.guarded(item.siteName ?? ""), CSV.guarded(item.author ?? ""), iso(item.savedAt), item.publishedAt.map(iso) ?? "",
+                CSV.guarded(item.tags.joined(separator: "|")), item.isArchived ? "archive" : "unread", item.isStarred ? "true" : "false",
+                item.readingMinutes.map(String.init) ?? "", CSV.guarded(item.excerpt ?? ""), String(item.id),
             ]))
         }
         return lines.joined(separator: "\r\n") + "\r\n"
@@ -153,8 +153,8 @@ public enum ExportWriters {
         for item in items {
             for highlight in item.highlights {
                 lines.append(CSV.row([
-                    highlight.quote, highlight.note ?? "", highlight.color.rawValue, iso(highlight.createdAt), item.title, item.url,
-                    item.siteName ?? "", item.tags.joined(separator: "|"),
+                    CSV.guarded(highlight.quote), CSV.guarded(highlight.note ?? ""), highlight.color.rawValue, iso(highlight.createdAt),
+                    CSV.guarded(item.title), item.url, CSV.guarded(item.siteName ?? ""), CSV.guarded(item.tags.joined(separator: "|")),
                 ]))
             }
         }

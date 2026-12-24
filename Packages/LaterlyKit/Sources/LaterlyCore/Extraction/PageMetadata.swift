@@ -40,7 +40,7 @@ public struct PageMetadata: Sendable, Equatable {
         meta.publishedAt = dateString.flatMap(DateParsing.parse)
         meta.leadImage = (values["og:image:secure_url"] ?? values["og:image"] ?? values["og:image:url"] ?? values["twitter:image"]
             ?? values["twitter:image:src"]).flatMap { LinkResolver.absolute($0, base: baseURL) }
-        if let duration = values["video:duration"].flatMap(Int.init) { meta.videoDuration = duration }
+        if let duration = PageNumber.int(values["video:duration"], in: 0...DateParsing.longestDuration) { meta.videoDuration = duration }
 
         for link in document.elements("link") {
             let rel = (link.attribute("rel") ?? "").lowercased()
@@ -164,6 +164,9 @@ public enum DateParsing {
         return nil
     }
 
+    /// Ten years, far more than any video.
+    static let longestDuration = 10 * 366 * 86400
+
     /// "PT1H2M3S" → 3723.
     public static func isoDurationSeconds(_ string: String) -> Int? {
         guard string.hasPrefix("PT") || string.hasPrefix("P") else { return nil }
@@ -173,7 +176,7 @@ public enum DateParsing {
         for character in string.dropFirst() {
             if character == "T" { inTime = true; continue }
             if character.isNumber || character == "." { number.append(character); continue }
-            let value = Int(Double(number) ?? 0)
+            guard let value = PageNumber.int(Double(number) ?? 0, max: longestDuration) else { return nil }
             number = ""
             switch character {
             case "H": total += value * 3600
@@ -182,6 +185,8 @@ public enum DateParsing {
             case "D": total += value * 86400
             default: break
             }
+            // Checked at each step, so a long string of parts can't overflow either.
+            if total > longestDuration { return nil }
         }
         return total > 0 ? total : nil
     }

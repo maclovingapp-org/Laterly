@@ -248,6 +248,9 @@ struct Tokenizer {
 struct TreeBuilder {
     let document = HTMLNode.document()
     var stack: [HTMLNode] = []
+    /// Elements open at once. Deeper ones become siblings, as in browsers (which stop at 512): reading and even
+    /// releasing the tree is recursive, and a page can nest without limit.
+    static let maximumDepth = 200
 
     static let voidElements: Set<String> = [
         "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr",
@@ -323,10 +326,10 @@ struct TreeBuilder {
             break
         }
         let node = HTMLNode.element(name, attributes)
+        let staysOpen = !(selfClosing || TreeBuilder.voidElements.contains(name))
+        if staysOpen, stack.count >= TreeBuilder.maximumDepth { stack.removeLast() }
         current.append(node)
-        if !(selfClosing || TreeBuilder.voidElements.contains(name)) {
-            stack.append(node)
-        }
+        if staysOpen { stack.append(node) }
     }
 
     private mutating func close(_ name: String) {

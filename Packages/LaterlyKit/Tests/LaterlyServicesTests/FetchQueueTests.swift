@@ -2,8 +2,9 @@ import AppKit
 import Foundation
 import Testing
 import LaterlyCore
-import LaterlyFetch
+@testable import LaterlyFetch
 import LaterlyStore
+import os
 @testable import LaterlyServices
 
 /// Serves canned responses for `https://stub.test/...` so the fetch queue runs without the network.
@@ -33,14 +34,32 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
             Self.requests.append(path)
             return Self.routes[path]
         } ?? Response(status: 404, mime: "text/html", body: Data("Not found".utf8))
+        if path.hasPrefix("/hang-up") { return client!.urlProtocol(self, didFailWithError: URLError(.networkConnectionLost)) }
+        if path.hasPrefix("/offline"), Self.requested().filter({ $0 == path }).count == 1 {
+            return client!.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+        }
         let http = HTTPURLResponse(url: request.url!, statusCode: response.status, httpVersion: "HTTP/1.1",
                                    headerFields: ["Content-Type": response.mime])!
         client?.urlProtocol(self, didReceive: http, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: response.body)
+        if path.hasPrefix("/endless") { return sendWithoutEnd(response.body) }
         client?.urlProtocolDidFinishLoading(self)
     }
 
-    override func stopLoading() {}
+    /// Keeps sending until the app gives up. Off this thread, which has to stay free to be told to stop.
+    private func sendWithoutEnd(_ chunk: Data) {
+        DispatchQueue.global().async { [self] in
+            for _ in 0..<2000 where !stopped.withLock({ $0 }) {
+                Self.lock.withLock { Self.endlessBytes += chunk.count }
+                client?.urlProtocol(self, didLoad: chunk)
+                usleep(2000)
+            }
+        }
+    }
+
+    nonisolated(unsafe) static var endlessBytes = 0
+    private let stopped = OSAllocatedUnfairLock(initialState: false)
+    override func stopLoading() { stopped.withLock { $0 = true } }
 }
 
 enum Samples {
@@ -95,10 +114,11 @@ enum Samples {
 struct FetchQueueTests {
     let folder = FileManager.default.temporaryDirectory.appendingPathComponent("LaterlyTests-\(UUID().uuidString)")
 
-    func makeQueue(_ store: LibraryStore) -> FetchQueue {
+    func makeQueue(_ store: LibraryStore, maxConcurrent: Int = 3, offlineRecheck: TimeInterval = 30) -> FetchQueue {
         let session = PageFetcher.makeSession(protocolClasses: [StubProtocol.self])
         return FetchQueue(store: store, fetcher: PageFetcher(session: session), images: ImageStore(root: folder.appendingPathComponent("Images"), session: session),
-                          documentsFolder: folder.appendingPathComponent("Documents"), perHostSpacing: 0)
+                          documentsFolder: folder.appendingPathComponent("Documents"), maxConcurrent: maxConcurrent, perHostSpacing: 0,
+                          offlineRecheck: offlineRecheck)
     }
 
     @Test("A dead link, a paywalled page, a PDF and a video are each handled sensibly")
@@ -158,6 +178,96 @@ struct FetchQueueTests {
         #expect(b.state == .failed)
         #expect(b.failureReason?.contains("503") == true)
         await queue.stop()
+    }
+
+    @Test("A site that hangs up doesn't stop the other links")
+    func hangingUp() async throws {
+        StubProtocol.set("/fine", .init(status: 200, mime: "text/html", body: Samples.article("Fine")))
+        let store = try LibraryStore()
+        let fine = try store.save(url: URL(string: "https://stub.test/fine")!, source: .paste, savedAt: Date(timeIntervalSinceNow: -60))
+        let bad = try store.save(url: URL(string: "https://stub.test/hang-up")!, source: .paste)
+        let queue = makeQueue(store, maxConcurrent: 1)
+        await queue.start(watchNetwork: false)
+        await queue.waitUntilIdle(timeout: 10)
+        #expect(try store.summary(id: fine.id)?.state == .ready)
+        #expect(try store.summary(id: bad.id)?.state == .failed)
+        #expect(try store.nextRetryDate() != nil, "it is tried again later")
+        await queue.stop()
+    }
+
+    @Test("After a dropped connection the queue starts again by itself")
+    func backOnline() async throws {
+        StubProtocol.set("/offline-once", .init(status: 200, mime: "text/html", body: Samples.article("Back")))
+        let store = try LibraryStore()
+        let link = try store.save(url: URL(string: "https://stub.test/offline-once")!, source: .paste)
+        let queue = makeQueue(store, offlineRecheck: 0.2)
+        await queue.start(watchNetwork: false)
+        await queue.waitUntilIdle(timeout: 10)
+        #expect(try store.summary(id: link.id)?.state == .ready)
+        await queue.stop()
+    }
+
+    @Test("Fetching again never replaces a kept article with nothing")
+    func storedCopyStays() async throws {
+        StubProtocol.set("/kept", .init(status: 200, mime: "text/html", body: Samples.article("Kept")))
+        let store = try LibraryStore()
+        let link = try store.save(url: URL(string: "https://stub.test/kept")!, source: .paste)
+        let queue = makeQueue(store)
+        await queue.start(watchNetwork: false)
+        await queue.waitUntilIdle(timeout: 10)
+        let original = try #require(try store.detail(id: link.id)?.content)
+        let signIn = Data("<html><head><title>Sign in</title></head><body><form><input name='user'></form></body></html>".utf8)
+        for response in [StubProtocol.Response(status: 404, mime: "text/html", body: Data()), .init(status: 503, mime: "text/html", body: Data()),
+                         .init(status: 200, mime: "text/html", body: signIn)] {
+            StubProtocol.set("/kept", response)
+            await queue.refetch(link.id)
+            await queue.waitUntilIdle(timeout: 10)
+            let detail = try #require(try store.detail(id: link.id))
+            #expect(detail.summary.state == .ready && detail.summary.completeness == .full)
+            #expect(detail.content == original && detail.summary.title == "Kept")
+        }
+        await queue.stop()
+    }
+
+    @Test("A response that never ends is given up", .timeLimit(.minutes(1)))
+    func endless() async throws {
+        StubProtocol.set("/endless", .init(status: 200, mime: "text/html", body: Data(repeating: 65, count: 1 << 20)))
+        let fetcher = PageFetcher(session: PageFetcher.makeSession(protocolClasses: [StubProtocol.self]))
+        await #expect(throws: FetchFailure.tooLarge) { _ = try await fetcher.fetch(URL(string: "https://stub.test/endless")!) }
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(StubProtocol.endlessBytes < 500 << 20, "the connection is closed too")
+    }
+
+    @Test("Cancelled fetches always end", .timeLimit(.minutes(1)))
+    func cancelled() async {
+        StubProtocol.set("/fine", .init(status: 200, mime: "text/html", body: Samples.article("Fine")))
+        let fetcher = PageFetcher(session: PageFetcher.makeSession(protocolClasses: [StubProtocol.self]))
+        await withTaskGroup(of: Void.self) { group in
+            for index in 0..<200 {
+                group.addTask {
+                    let task = Task { _ = try? await fetcher.fetch(URL(string: "https://stub.test/fine")!) }
+                    if index % 2 == 0 { await Task.yield() }
+                    task.cancel()
+                    await task.value
+                }
+            }
+        }
+    }
+
+    @Test("Pictures come only from the web, at a sane size, and other sites see only the page's origin")
+    func pictures() async throws {
+        let page = URL(string: "https://a.test/read?token=secret#part")!
+        #expect(ImageStore.refererValue(page: page, image: URL(string: "https://a.test/i.jpg")!) == "https://a.test/read?token=secret")
+        #expect(ImageStore.refererValue(page: page, image: URL(string: "https://cdn.test/i.jpg")!) == "https://a.test/")
+        #expect(ImageStore.refererValue(page: page, image: URL(string: "http://a.test/i.jpg")!) == nil)
+        let local = folder.appendingPathComponent("local.jpg")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try Samples.jpeg().write(to: local)
+        #expect(await ImageStore(root: folder.appendingPathComponent("Images")).store([local.absoluteString], linkId: 1).isEmpty)
+        let bomb = try #require(CGContext(data: nil, width: 15_000, height: 14_000, bitsPerComponent: 8, bytesPerRow: 15_000,
+                                          space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)?.makeImage())
+        let png = try #require(NSBitmapImageRep(cgImage: bomb).representation(using: .png, properties: [:]))
+        #expect(ImageStore.downsample(png) == nil)
     }
 
     @Test("Two thousand imported links fetch in the background")

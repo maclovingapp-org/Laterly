@@ -217,8 +217,15 @@ final class AppModel {
             libraryProblem = .newerFormat
             return
         } catch LibraryStore.StoreError.damaged {
-            let name = "Library (damaged \(Date().formatted(.iso8601.year().month().day()))).sqlite"
             let fm = FileManager.default
+            let day = Date().formatted(.iso8601.year().month().day())
+            var name = "Library (damaged \(day)).sqlite"
+            // A second one on the same day must not be blocked by the first.
+            var number = 2
+            while fm.fileExists(atPath: paths.root.appendingPathComponent(name).path) {
+                name = "Library (damaged \(day) \(number)).sqlite"
+                number += 1
+            }
             for suffix in ["", "-wal", "-shm"] {
                 let source = URL(fileURLWithPath: paths.database.path + suffix)
                 if fm.fileExists(atPath: source.path) {
@@ -427,12 +434,16 @@ final class AppModel {
 
     /// Drains the Share extension's queue.
     func drainShareQueue() {
+        // Without an open library the links wait in the queue; they're saved once it opens.
+        guard store != nil else { return }
         let queue = SaveQueue(directory: paths.queue)
         let pending = queue.pending()
         guard !pending.isEmpty else { return }
         var saved = 0
         for (file, item) in pending {
-            if let url = URL(string: item.url), save(url, title: item.title, tags: item.tags, source: item.source, announce: false) != nil {
+            if let url = URL(string: item.url), let link = LinkCleaner.clean(url) {
+                // A link that couldn't be stored (a full disk, say) stays in the queue for the next try.
+                guard save(link, title: item.title, tags: item.tags, source: item.source, announce: false) != nil else { continue }
                 saved += 1
             }
             queue.remove(file)
